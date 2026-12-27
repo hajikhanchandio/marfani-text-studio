@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-void: #05060c;
+  --color-obsidian: #080b14;
+  --color-midnight: #0b1020;
+  --color-nebula: #130b28;
+  --color-violet-glow: #7c3aed;
+  --color-cyan-glow: #22d3ee;
+  --color-blue-glow: #3b82f6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #05060c;
+    color: #f1f5f9;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #05060c;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-editor {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic layered surface utilities */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 22, 42, 0.72) 0%, rgba(9, 12, 24, 0.84) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.glass-surface-subtle {
+  background: rgba(12, 17, 34, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-radial-mesh {
+  background:
+    radial-gradient(62% 52% at 50% 10%, rgba(124, 58, 237, 0.28) 0%, rgba(124, 58, 237, 0) 70%),
+    radial-gradient(40% 42% at 18% 36%, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 72%),
+    radial-gradient(42% 45% at 84% 30%, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 70%),
+    radial-gradient(50% 40% at 52% 90%, rgba(76, 29, 149, 0.18) 0%, rgba(5, 6, 12, 0) 70%);
+}
+
+/* Animated gradient text */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(110deg, #e0d4ff 0%, #a78bfa 24%, #60a5fa 52%, #22d3ee 76%, #e0d4ff 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 9s ease infinite;
+}
+
+/* Floating 3D prism keyframes (compositor-only) */
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotateX(8deg) rotateY(-12deg) rotateZ(-1.5deg); }
+  50% { transform: translate3d(0, -14px, 0) rotateX(4deg) rotateY(-6deg) rotateZ(1deg); }
+}
+
+@keyframes float-alt {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotateX(-6deg) rotateY(14deg) rotateZ(2deg); }
+  50% { transform: translate3d(0, -12px, 0) rotateX(-2deg) rotateY(8deg) rotateZ(-1deg); }
+}
+
+@keyframes float-drift {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  50% { transform: translate3d(6px, -10px, 0) rotate(1.5deg); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes border-glow-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-float-alt {
+  animation: float-alt 9.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-float-drift {
+  animation: float-drift 11s ease-in-out infinite;
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 7s ease-in-out infinite;
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #6d28d9 0%, #4f46e5 45%, #0891b2 100%);
+  background-size: 180% 180%;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, background-position 300ms ease;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+  transform: translateX(-100%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-shimmer:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 0 28px -4px rgba(124, 58, 237, 0.65), 0 0 14px -4px rgba(34, 211, 238, 0.5);
+  transform: translateY(-1px);
+}
+
+.cta-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+/* Glowing border wrapper */
+.glow-border-animated {
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.45), rgba(59, 130, 246, 0.25), rgba(34, 211, 238, 0.45), rgba(124, 58, 237, 0.35));
+  background-size: 260% 260%;
+  animation: border-glow-rotate 8s ease infinite;
+}
+
+/* Subtle dark scrollbar */
+textarea::-webkit-scrollbar,
+.studio-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+textarea::-webkit-scrollbar-track,
+.studio-scroll::-webkit-scrollbar-track {
+  background: rgba(8, 11, 20, 0.4);
+}
+
+textarea::-webkit-scrollbar-thumb,
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.4);
+  border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover,
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(124, 58, 237, 0.6);
+}
+
+/* Dark theme checkbox accent & select options */
+select option {
+  background-color: #0b1020;
+  color: #f1f5f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

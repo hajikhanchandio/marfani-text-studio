@@ -1,0 +1,6 @@
+{
+  "name": "Marfani Text Studio",
+  "description": "Powerful Text Tools. One Workspace. Count, clean, format, convert, inspect, and compare text directly in your browser. A Marfani Technologies Product.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
